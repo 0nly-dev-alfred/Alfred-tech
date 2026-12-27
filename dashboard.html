@@ -6,26 +6,29 @@
     <title>Dashboard | Alfred Tech Academy</title>
     <style>
         :root {
-            --bg: #0f172a;
-            --bg2: #0d1627;
-            --card: #1e293b;
-            --border: #334155;
-            --text: #f8fafc;
-            --muted: #94a3b8;
+            --bg: #ffffff;
+            --bg2: #eff6ff;
+            --card: #f8fbff;
+            --border: #bfdbfe;
+            --text: #0f2557;
+            --muted: #475569;
             --faint: #64748b;
-            --pink: #ff00ff;
-            --blue: #00d2ff;
-            --purple: #7000ff;
+            --pink: #1d4ed8;
+            --blue: #2563eb;
+            --purple: #1e3a8a;
         }
 
         .light-mode {
-            --bg: #f1f5f9;
-            --bg2: #e2e8f0;
-            --card: #ffffff;
-            --border: #cbd5e1;
-            --text: #0f172a;
-            --muted: #475569;
-            --faint: #94a3b8;
+            --bg: #0f2557;
+            --bg2: #0b1c44;
+            --card: #16326e;
+            --border: #2b4a8f;
+            --text: #ffffff;
+            --muted: #dbeafe;
+            --faint: #93c5fd;
+            --pink: #60a5fa;
+            --blue: #93c5fd;
+            --purple: #3b82f6;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
@@ -36,11 +39,11 @@
         .navbar {
             position: fixed; top: 0; left: 0; width: 100%;
             display: flex; justify-content: space-between; align-items: center;
-            padding: 18px 30px; background: rgba(15,23,42,0.95);
+            padding: 18px 30px; background: rgba(255,255,255,0.95);
             backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid var(--border);
         }
 
-        .light-mode .navbar { background: rgba(241,245,249,0.95); }
+        .light-mode .navbar { background: rgba(15,37,87,0.95); }
 
         .nav-logo a { font-size: 1.3rem; font-weight: bold; color: var(--text); text-decoration: none; letter-spacing: 1px; }
         .nav-logo span { color: var(--pink); }
@@ -97,7 +100,7 @@
         .notif-header { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 0.8rem; font-weight: bold; color: var(--pink); text-transform: uppercase; letter-spacing: 1px; }
         .notif-item { padding: 14px 18px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.2s; }
         .notif-item:last-child { border-bottom: none; }
-        .notif-item:hover { background: rgba(255,0,255,0.05); }
+        .notif-item:hover { background: rgba(29,78,216,0.05); }
         .notif-item p { font-size: 0.85rem; color: var(--text); margin-bottom: 3px; }
         .notif-item span { font-size: 0.75rem; color: var(--faint); }
 
@@ -131,8 +134,8 @@
             border-left: 3px solid transparent;
             transition: all 0.2s ease; text-decoration: none;
         }
-        .sidebar-item:hover { color: var(--text); background: rgba(255,255,255,0.04); }
-        .sidebar-item.active { color: var(--pink); border-left-color: var(--pink); background: rgba(255,0,255,0.07); }
+        .sidebar-item:hover { color: var(--text); background: rgba(29,78,216,0.04); }
+        .sidebar-item.active { color: var(--pink); border-left-color: var(--pink); background: rgba(29,78,216,0.07); }
         .sidebar-item .icon { font-size: 1.1rem; min-width: 20px; text-align: center; }
 
         /* --- MAIN CONTENT --- */
@@ -147,8 +150,8 @@
 
         /* --- WELCOME BANNER --- */
         .welcome-banner {
-            background: linear-gradient(135deg, rgba(255,0,255,0.15), rgba(0,210,255,0.1));
-            border: 1px solid rgba(255,0,255,0.2); border-radius: 16px; padding: 35px;
+            background: linear-gradient(135deg, rgba(29,78,216,0.15), rgba(37,99,235,0.1));
+            border: 1px solid rgba(29,78,216,0.2); border-radius: 16px; padding: 35px;
             margin-bottom: 30px; display: flex; justify-content: space-between;
             align-items: center; flex-wrap: wrap; gap: 20px;
         }
@@ -157,23 +160,23 @@
 
         /* New user welcome card */
         .new-user-banner {
-            background: linear-gradient(135deg, rgba(112,0,255,0.2), rgba(255,0,255,0.1));
-            border: 1px solid rgba(112,0,255,0.3); border-radius: 16px; padding: 30px;
+            background: linear-gradient(135deg, rgba(30,58,138,0.2), rgba(29,78,216,0.1));
+            border: 1px solid rgba(30,58,138,0.3); border-radius: 16px; padding: 30px;
             margin-bottom: 30px; display: none;
         }
         .new-user-banner h2 { font-size: 1.5rem; margin-bottom: 8px; background: linear-gradient(90deg, var(--purple), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .new-user-banner p { color: var(--muted); font-size: 0.9rem; margin-bottom: 15px; }
         .new-user-banner .steps { display: flex; gap: 10px; flex-wrap: wrap; }
-        .step-chip { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 6px 14px; border-radius: 99px; font-size: 0.8rem; color: var(--muted); }
+        .step-chip { background: rgba(29,78,216,0.05); border: 1px solid var(--border); padding: 6px 14px; border-radius: 99px; font-size: 0.8rem; color: var(--muted); }
         .step-chip.done { border-color: #22c55e; color: #22c55e; background: rgba(34,197,94,0.08); }
 
         .btn-edit-profile {
             text-decoration: none; color: var(--text);
-            background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            background: rgba(29,78,216,0.05); border: 1px solid var(--border);
             padding: 10px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: bold;
             transition: border-color 0.3s, background 0.3s; white-space: nowrap;
         }
-        .btn-edit-profile:hover { border-color: var(--pink); background: rgba(255,0,255,0.05); }
+        .btn-edit-profile:hover { border-color: var(--pink); background: rgba(29,78,216,0.05); }
 
         /* --- PROGRESS TRACKER --- */
         .progress-card {
@@ -188,7 +191,7 @@
         .progress-milestones { display: flex; gap: 8px; flex-wrap: wrap; }
         .milestone { font-size: 0.75rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); color: var(--faint); }
         .milestone.done { border-color: #22c55e; color: #22c55e; background: rgba(34,197,94,0.08); }
-        .milestone.current { border-color: var(--pink); color: var(--pink); background: rgba(255,0,255,0.08); }
+        .milestone.current { border-color: var(--pink); color: var(--pink); background: rgba(29,78,216,0.08); }
 
         /* --- CARDS GRID --- */
         .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
@@ -210,7 +213,7 @@
         thead th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--faint); padding: 10px 15px; border-bottom: 1px solid var(--border); }
         tbody td { padding: 14px 15px; font-size: 0.9rem; color: var(--muted); border-bottom: 1px solid var(--bg); }
         tbody tr:last-child td { border-bottom: none; }
-        tbody tr:hover td { background: rgba(255,255,255,0.02); }
+        tbody tr:hover td { background: rgba(29,78,216,0.02); }
 
         .empty-state { text-align: center; padding: 40px 20px; color: var(--faint); }
         .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
@@ -219,14 +222,14 @@
         .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: bold; }
         .badge-pending { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid #fbbf24; }
         .badge-completed { background: rgba(34,197,94,0.1); color: #22c55e; border: 1px solid #22c55e; }
-        .badge-upcoming { background: rgba(0,210,255,0.1); color: #00d2ff; border: 1px solid #00d2ff; }
+        .badge-upcoming { background: rgba(37,99,235,0.1); color: #2563eb; border: 1px solid #2563eb; }
         .badge-paid { background: rgba(34,197,94,0.1); color: #22c55e; border: 1px solid #22c55e; }
         .badge-unpaid { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid #ef4444; }
 
         /* --- COURSE SECTION --- */
         .course-banner {
-            background: linear-gradient(135deg, rgba(0,210,255,0.1), rgba(112,0,255,0.1));
-            border: 1px solid rgba(0,210,255,0.2); border-radius: 16px; padding: 30px; margin-bottom: 25px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(30,58,138,0.1));
+            border: 1px solid rgba(37,99,235,0.2); border-radius: 16px; padding: 30px; margin-bottom: 25px;
         }
         .course-banner h2 { font-size: 1.5rem; margin-bottom: 8px; background: linear-gradient(90deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .course-banner p { color: var(--muted); font-size: 0.9rem; }
@@ -246,7 +249,7 @@
         .instructor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
         .instructor-card { background: var(--card); border-radius: 12px; padding: 25px; border: 1px solid var(--border); display: flex; align-items: center; gap: 20px; transition: border-color 0.3s; }
         .instructor-card:hover { border-color: var(--pink); }
-        .instructor-avatar { width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: bold; color: white; flex-shrink: 0; }
+        .instructor-avatar { width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: bold; color: #ffffff; flex-shrink: 0; }
         .instructor-info h3 { font-size: 1rem; margin-bottom: 4px; color: var(--text); }
         .instructor-info p { font-size: 0.8rem; color: var(--faint); }
         .instructor-info span { font-size: 0.75rem; color: var(--blue); font-weight: bold; display: block; margin-top: 4px; }
@@ -262,7 +265,7 @@
         .btn-cert {
             display: inline-block; padding: 12px 28px; border-radius: 8px;
             background: linear-gradient(90deg, var(--pink), var(--purple));
-            color: white; font-weight: bold; font-size: 0.9rem;
+            color: #ffffff; font-weight: bold; font-size: 0.9rem;
             text-decoration: none; cursor: not-allowed; opacity: 0.5;
         }
         .btn-cert.unlocked { opacity: 1; cursor: pointer; }
@@ -277,7 +280,7 @@
         .search-results.open { display: block; }
         .search-result-item { padding: 12px 16px; cursor: pointer; font-size: 0.85rem; color: var(--muted); border-bottom: 1px solid var(--border); transition: background 0.2s; }
         .search-result-item:last-child { border-bottom: none; }
-        .search-result-item:hover { background: rgba(255,0,255,0.05); color: var(--pink); }
+        .search-result-item:hover { background: rgba(29,78,216,0.05); color: var(--pink); }
 
         @media (max-width: 768px) {
             .sidebar { width: 60px; padding: 20px 0; }
@@ -296,6 +299,37 @@
             .cards-grid { grid-template-columns: repeat(2, 1fr); }
             .instructor-grid { grid-template-columns: 1fr; }
         }
+    
+        .main-footer .footer-section h4 { color: #ffffff; }
+        .main-footer p { color: #dbeafe; }
+    
+        /* Calm, professional finish */
+        *, .btn-nav-create, .btn-submit, .nav-cta { text-shadow: none !important; }
+        .btn-nav-create, .btn-submit, .nav-cta, .founder-img-container, .founder-actual-img { animation: none !important; }
+        .btn-submit, .btn-nav-create, .btn-nav-login, .nav-cta { border-radius: 4px !important; box-shadow: none !important; }
+        h1 { background: none !important; -webkit-text-fill-color: #0f2557 !important; color: #0f2557 !important; }
+        .light-mode h1 { -webkit-text-fill-color: #ffffff !important; color: #ffffff !important; }
+        .course-card:hover { transform: none !important; }
+        #vault-loader, #envelope-wrapper, #intro-overlay { display: none !important; }
+            .btn-theme, .btn-notif { width: auto; border-radius: 4px; padding: 0 10px; font-size: 0.8rem; }
+        .nav-search input { padding-left: 14px; }
+    
+        /* Phone menu: text tabs in a scrolling row */
+        @media (max-width: 768px) { .page-wrapper { flex-direction: column; } }
+        @media (max-width: 768px) {
+            .sidebar { position: sticky; top: 65px; left: 0; width: 100%; height: auto; min-height: 0; display: flex; flex-direction: row; overflow-x: auto; padding: 0; border-right: none; border-bottom: 1px solid var(--border); background: var(--bg2); z-index: 900; }
+            .sidebar-item { flex: 0 0 auto; padding: 12px 14px; border-left: none !important; border-bottom: 3px solid transparent; white-space: nowrap; }
+            .sidebar-item.active { border-bottom-color: var(--pink); }
+            .sidebar-item .label { display: inline; }
+            .main-content { margin-left: 0; width: 100%; }
+        }
+    
+        @media (max-width: 768px) {
+            .navbar { padding: 12px; gap: 8px; }
+            .nav-logo a { font-size: 0.85rem; letter-spacing: 0; }
+            .nav-right { gap: 6px; }
+            .nav-username { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -304,15 +338,15 @@
     <div class="notif-dropdown" id="notifDropdown">
         <div class="notif-header">Notifications</div>
         <div class="notif-item">
-            <p>📝 HTML & CSS Assessment due soon</p>
+            <p>HTML & CSS Assessment due soon</p>
             <span>Jun 10, 2026</span>
         </div>
         <div class="notif-item">
-            <p>🧾 June tuition invoice is unpaid</p>
+            <p>June tuition invoice is unpaid</p>
             <span>Jun 1, 2026</span>
         </div>
         <div class="notif-item">
-            <p>🎉 Welcome to Alfred Tech Academy!</p>
+            <p>Welcome to Alfred Tech Academy!</p>
             <span>Today</span>
         </div>
     </div>
@@ -324,13 +358,12 @@
         </div>
         <div class="nav-right">
             <div class="nav-search">
-                <span class="search-icon">🔍</span>
                 <input type="text" id="searchInput" placeholder="Search sections..." autocomplete="off">
                 <div class="search-results" id="searchResults"></div>
             </div>
-            <button class="btn-theme" id="themeBtn" title="Toggle theme">🌙</button>
+            <button class="btn-theme" id="themeBtn" title="Toggle theme">Dark</button>
             <button class="btn-notif" id="notifBtn">
-                🔔
+                Alerts
                 <span class="notif-dot"></span>
             </button>
             <span class="nav-username">Hi, <span id="nav-name">Student</span></span>
@@ -344,43 +377,35 @@
         <aside class="sidebar">
             <span class="sidebar-label">Main</span>
             <div class="sidebar-item active" onclick="showSection('overview', this)">
-                <span class="icon">📊</span>
                 <span class="label">Overview</span>
             </div>
             <div class="sidebar-item" onclick="showSection('course', this)">
-                <span class="icon">🎓</span>
                 <span class="label">My Course</span>
             </div>
             <div class="sidebar-item" onclick="showSection('assessment', this)">
-                <span class="icon">📝</span>
                 <span class="label">Assessment</span>
             </div>
             <div class="sidebar-item" onclick="showSection('results', this)">
-                <span class="icon">📈</span>
                 <span class="label">Results</span>
             </div>
 
             <span class="sidebar-label">Billing</span>
             <div class="sidebar-item" onclick="showSection('invoice', this)">
-                <span class="icon">🧾</span>
                 <span class="label">Invoice</span>
             </div>
 
             <span class="sidebar-label">People</span>
             <div class="sidebar-item" onclick="showSection('instructors', this)">
-                <span class="icon">👨‍🏫</span>
                 <span class="label">Instructors</span>
             </div>
 
             <span class="sidebar-label">Achievements</span>
             <div class="sidebar-item" onclick="showSection('certificate', this)">
-                <span class="icon">🏆</span>
                 <span class="label">Certificate</span>
             </div>
 
             <span class="sidebar-label">Account</span>
             <a href="profile.html" class="sidebar-item">
-                <span class="icon">✏️</span>
                 <span class="label">Edit Profile</span>
             </a>
         </aside>
@@ -393,13 +418,13 @@
 
                 <!-- New user welcome (shown only first login) -->
                 <div class="new-user-banner" id="newUserBanner">
-                    <h2>🎉 Welcome to Alfred Tech Academy!</h2>
+                    <h2>Welcome to Alfred Tech Academy!</h2>
                     <p>You're all set. Here's what to do next to get started:</p>
                     <div class="steps">
-                        <span class="step-chip done">✅ Registered</span>
-                        <span class="step-chip done">✅ Account Created</span>
-                        <span class="step-chip" id="step-profile">📋 Complete Profile</span>
-                        <span class="step-chip">📝 Take First Assessment</span>
+                        <span class="step-chip done">Registered</span>
+                        <span class="step-chip done">Account Created</span>
+                        <span class="step-chip" id="step-profile">Complete Profile</span>
+                        <span class="step-chip">Take First Assessment</span>
                     </div>
                 </div>
 
@@ -408,7 +433,7 @@
                         <h1 id="welcome-title">Welcome back!</h1>
                         <p id="welcome-sub">Here's your student portal overview.</p>
                     </div>
-                    <a href="profile.html" class="btn-edit-profile">✏️ Edit Profile</a>
+                    <a href="profile.html" class="btn-edit-profile">Edit Profile</a>
                 </div>
 
                 <!-- Progress Tracker -->
@@ -421,9 +446,9 @@
                         <div class="progress-fill" id="progress-fill" style="width: 30%"></div>
                     </div>
                     <div class="progress-milestones">
-                        <span class="milestone done">✅ Orientation</span>
-                        <span class="milestone done">✅ Module 1</span>
-                        <span class="milestone current">⚡ Module 2</span>
+                        <span class="milestone done">Orientation</span>
+                        <span class="milestone done">Module 1</span>
+                        <span class="milestone current">Module 2</span>
                         <span class="milestone">Module 3</span>
                         <span class="milestone">Module 4</span>
                         <span class="milestone">Final Project</span>
@@ -432,17 +457,14 @@
 
                 <div class="cards-grid">
                     <div class="info-card">
-                        <span class="card-icon">🎓</span>
                         <div class="card-label">Enrolled Track</div>
                         <div class="card-value" id="card-course">—</div>
                     </div>
                     <div class="info-card">
-                        <span class="card-icon">📍</span>
                         <div class="card-label">Location</div>
                         <div class="card-value" id="card-location">—</div>
                     </div>
                     <div class="info-card">
-                        <span class="card-icon">📞</span>
                         <div class="card-label">Phone</div>
                         <div class="card-value" id="card-phone">—</div>
                     </div>
@@ -503,7 +525,6 @@
                             <tr>
                                 <td colspan="4">
                                     <div class="empty-state">
-                                        <span class="empty-icon">📭</span>
                                         <p>No assessments assigned yet. Check back soon.</p>
                                     </div>
                                 </td>
@@ -525,7 +546,6 @@
                             <tr>
                                 <td colspan="4">
                                     <div class="empty-state">
-                                        <span class="empty-icon">📊</span>
                                         <p>No results yet. Complete an assessment to see your scores here.</p>
                                     </div>
                                 </td>
@@ -547,7 +567,6 @@
                             <tr>
                                 <td colspan="4">
                                     <div class="empty-state">
-                                        <span class="empty-icon">🧾</span>
                                         <p>No invoices generated yet.</p>
                                     </div>
                                 </td>
@@ -584,10 +603,9 @@
             <div class="section" id="section-certificate">
                 <span class="section-heading">Certificate</span>
                 <div class="cert-card">
-                    <span class="cert-icon">🏆</span>
                     <h2>Your Certificate of Completion</h2>
                     <p>Complete all modules and submit your final project to unlock your Alfred Tech Academy certificate.</p>
-                    <a class="btn-cert" id="certBtn">🔒 Locked — Complete Course to Unlock</a>
+                    <a class="btn-cert" id="certBtn">Locked — Complete Course to Unlock</a>
                 </div>
                 <div class="progress-card" style="margin-top: 20px;">
                     <div class="progress-header">
@@ -636,7 +654,7 @@
             // Mark profile step done if filled
             if (user.phone || user.location || user.bio) {
                 document.getElementById('step-profile').classList.add('done');
-                document.getElementById('step-profile').textContent = '✅ Profile Complete';
+                document.getElementById('step-profile').textContent = 'Profile Complete';
             }
         }
 
@@ -652,7 +670,7 @@
         const themeBtn = document.getElementById('themeBtn');
         themeBtn.addEventListener('click', () => {
             document.body.classList.toggle('light-mode');
-            themeBtn.textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+            themeBtn.textContent = document.body.classList.contains('light-mode') ? 'Light' : 'Dark';
         });
 
         // --- NOTIFICATION TOGGLE ---
@@ -666,13 +684,13 @@
 
         // --- SEARCH ---
         const sections = [
-            { name: 'overview', label: '📊 Overview' },
-            { name: 'course', label: '🎓 My Course' },
-            { name: 'assessment', label: '📝 Assessment' },
-            { name: 'results', label: '📈 Results' },
-            { name: 'invoice', label: '🧾 Invoice' },
-            { name: 'instructors', label: '👨‍🏫 Instructors' },
-            { name: 'certificate', label: '🏆 Certificate' },
+            { name: 'overview', label: 'Overview' },
+            { name: 'course', label: 'My Course' },
+            { name: 'assessment', label: 'Assessment' },
+            { name: 'results', label: 'Results' },
+            { name: 'invoice', label: 'Invoice' },
+            { name: 'instructors', label: 'Instructors' },
+            { name: 'certificate', label: 'Certificate' },
         ];
 
         const searchInput = document.getElementById('searchInput');
@@ -698,6 +716,16 @@
             localStorage.removeItem('currentUser');
             window.location.href = 'login.html';
         });
+    </script>
+    <script>
+        // Keep the content below the top bar, whatever its height
+        function fitNavbar() {
+            const h = document.querySelector('.navbar').offsetHeight;
+            document.querySelector('.page-wrapper').style.paddingTop = h + 'px';
+            document.querySelector('.sidebar').style.top = h + 'px';
+        }
+        window.addEventListener('resize', fitNavbar);
+        fitNavbar();
     </script>
 </body>
 </html>
