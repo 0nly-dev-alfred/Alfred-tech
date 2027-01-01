@@ -2,6 +2,18 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { getUsers, currentUser, signIn, updateUser } from '../storage'
 
+function PasswordInput(props) {
+  const [visible, setVisible] = useState(false)
+  return (
+    <span className="password">
+      <input {...props} type={visible ? 'text' : 'password'} />
+      <button type="button" onClick={() => setVisible(!visible)}>
+        {visible ? 'Hide' : 'Show'}
+      </button>
+    </span>
+  )
+}
+
 export function Login() {
   const navigate = useNavigate()
   const [error, setError] = useState('')
@@ -23,7 +35,7 @@ export function Login() {
       <form className="card" onSubmit={submit}>
         {error && <p className="error">{error}</p>}
         <label>Email Address<input name="email" type="email" required /></label>
-        <label>Password<input name="password" type="password" required /></label>
+        <label>Password<PasswordInput name="password" required /></label>
         <button className="btn">Login</button>
         <p className="center">Don't have an account? <Link to="/create-account">Create One</Link></p>
       </form>
@@ -62,9 +74,9 @@ export function CreateAccount() {
       <form className="card" onSubmit={submit}>
         {error && <p className="error">{error}</p>}
         <label>Registered Email Address<input type="email" value={email} onChange={e => setEmail(e.target.value)} required /></label>
-        <label>Choose Password<input type="password" minLength="6" value={password} onChange={e => setPassword(e.target.value)} required /></label>
+        <label>Choose Password<PasswordInput minLength="6" value={password} onChange={e => setPassword(e.target.value)} required /></label>
         <p style={{ color }}>{label}</p>
-        <label>Confirm Password<input name="confirm" type="password" minLength="6" required /></label>
+        <label>Confirm Password<PasswordInput name="confirm" minLength="6" required /></label>
         <button className="btn">Complete Setup</button>
         <p className="center">Need to secure a spot first? <Link to="/">Register Here</Link></p>
       </form>
